@@ -19,6 +19,6 @@
   },
   "iconLibrary": "lucide",
   "registries": {
-    "@better-auth-ui": "https://better-auth-ui.com/r/{style}/{name}.json"
+    "@better-auth-ui": "https://better-auth-ui.com/r/new-york/{name}.json"
   }
 }

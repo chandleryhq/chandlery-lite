@@ -1,8 +1,10 @@
 # Agent Skills (on demand)
 
-Skills are optional procedures an agent installs when the task matches. They are not part of the
-app runtime. Prefer a skill from this catalog over inventing long Cloudflare, UI, or debugging
-procedures from memory.
+Skills are an **optional toolbox** for coding agents — not the product.
+This repository is the working app; skills are procedures an agent installs when the task matches.
+They are not part of the app runtime.
+Prefer a skill from this catalog over inventing long Cloudflare, UI, or debugging procedures from
+memory.
 
 ## Install
 

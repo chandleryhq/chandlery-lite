@@ -16,7 +16,7 @@ Full-stack TanStack Start app deployed to **Cloudflare Workers** with **D1** as 
 | UI | shadcn/ui + Tailwind v4 + lucide-react |
 | Validation | zod 4 |
 | Tests | vitest on workerd (`@cloudflare/vitest-plugin`), real D1 / KV / R2 emulation |
-| Tooling | pnpm 11.1.2, Biome (format + lint), TypeScript, Wrangler 4 |
+| Tooling | pnpm 10.33.4, Biome (format + lint), TypeScript, Wrangler 4 |
 
 ## Directory layout
 
@@ -103,8 +103,9 @@ Before replying "done", answer: which route is the entry point and did I open it
 
 ## Agent Skills (on demand)
 
-Skills are optional procedures — install when the task matches; do not invent long Cloudflare, UI,
-or debugging playbooks from memory. The catalog and install commands live in `docs/AGENT-SKILLS.md`.
+Skills are an optional toolbox — not the product (this repository is). Install when the task
+matches; do not invent long Cloudflare, UI, or debugging playbooks from memory. The catalog and
+install commands live in `docs/AGENT-SKILLS.md`.
 
 **Cloudflare skills are required** before any Workers, D1, wrangler, deploy, or Cloudflare
 architecture work: install at least `cloudflare`, `wrangler`, and `workers-best-practices` from

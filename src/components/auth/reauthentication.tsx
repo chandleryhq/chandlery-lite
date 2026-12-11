@@ -39,7 +39,9 @@ export function ReauthenticationAction({
 			`${auth.basePaths.auth}/${auth.viewPaths.auth.signIn}`,
 		);
 		signOut.mutate(undefined, {
-			onSuccess: () => auth.navigate({ to: signInURL }),
+			onSuccess: () => {
+				auth.navigate({ to: signInURL });
+			},
 		});
 	};
 
@@ -73,6 +75,7 @@ export function ReauthenticationNotice() {
 	if (!isReauthenticationSignIn) return null;
 
 	return (
+		// oxlint-disable-next-line shadcn/no-restyle -- Card size="sm" sets data-size on the card group, and no named variant reads it.
 		<Alert className="mx-4 w-auto group-data-[size=sm]/card:mx-3">
 			<AlertTitle>
 				{auth.localization.settings.reauthenticationTitle}

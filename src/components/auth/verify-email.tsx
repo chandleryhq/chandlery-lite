@@ -1,5 +1,7 @@
 "use client";
 
+import { getAuthCallbackURL } from "@better-auth-ui/core";
+
 import { useAuth, useSendVerificationEmail } from "@better-auth-ui/react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -58,13 +60,15 @@ export function VerifyEmail({ className }: VerifyEmailProps) {
 	}, []);
 
 	useEffect(() => {
-		if (cooldown <= 0 || !email) return;
+		if (cooldown <= 0 || !email) return undefined;
 
 		const interval = setInterval(() => {
 			setCooldown((current) => (current > 0 ? current - 1 : 0));
 		}, 1000);
 
-		return () => clearInterval(interval);
+		return () => {
+			clearInterval(interval);
+		};
 	}, [cooldown, email]);
 
 	const { mutate: sendVerificationEmail, isPending } = useSendVerificationEmail(
@@ -101,12 +105,12 @@ export function VerifyEmail({ className }: VerifyEmailProps) {
 								type="button"
 								variant="outline"
 								disabled={!email || isCoolingDown || isPending}
-								onClick={() =>
+								onClick={() => {
 									sendVerificationEmail({
 										email,
-										callbackURL: `${baseURL}${redirectTo}`,
-									})
-								}
+										callbackURL: getAuthCallbackURL(baseURL, redirectTo),
+									});
+								}}
 							>
 								{isPending && <Spinner />}
 
